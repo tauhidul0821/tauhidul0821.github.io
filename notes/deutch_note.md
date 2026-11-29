@@ -1272,4 +1272,77 @@ Here's a quick summary:
 If you'd like, I can give you a few practice sentences so you can test yourself.
 
 
+Haisen 30 November
+DW links
 
+
+ABCD
+https://learngerman.dw.com/en/abc/c-39621991
+
+
+nicos weg
+https://learngerman.dw.com/en/nicos-weg/c-36519789
+
+
+Deutsch Trainer
+https://learngerman.dw.com/en/deutschtrainer/c-56705009
+
+
+Harry gefangen in der zeit - A1
+https://learngerman.dw.com/en/harry-gefangen-in-der-zeit-a1/c-55727738
+
+das auto or die auto
+die house or das house
+
+
+
+das sofa ?
+learn more vocabulary with die ,das, dei
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------
