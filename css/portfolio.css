@@ -879,6 +879,18 @@ section h2::after {
   margin: 0 0 1.5rem;
 }
 
+/* German reading-practice passage (notes/deutsch-language.html) */
+.german-passage {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #222;
+  background: #f8f9fa;
+  border-left: 4px solid #4fc08d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 0 0 0.6rem;
+}
+
 .note-screenshot {
   display: block;
   width: 560px;

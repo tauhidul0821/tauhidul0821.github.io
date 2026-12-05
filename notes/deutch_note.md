@@ -1352,25 +1352,53 @@ Vowel er pore ekti banjhonborno thakle onek khetre vowel lomba hoi.
 
 
 
+PASSAGE 01 | A1 STORY-BASED PRONUNCIATION PRACTICE
 
+Ein schöner Tag in Deutschland
 
+Es ist Samstag. Das Wetter ist heute sehr schön. Die Sonne scheint, und der Himmel ist blau. Ein
+junger Mann namens Jonas wohnt mit seiner Familie in einer kleinen Stadt. Seine Wohnung ist
+nicht weit von der Schule entfernt.
 
+Jonas steht früh auf. Er öffnet das Fenster und sieht die schönen Häuser und die großen Bäume auf
+der Straße. Danach geht er in die Küche. Seine Mutter macht das Frühstück. Sie kauft frisches Brot,
+Käse, Milch, Äpfel und ein paar Eier. Sein Vater trinkt Kaffee und liest die Zeitung.
 
+Jonas isst ein Stück Brot mit Käse und trinkt einen Becher Milch. Seine Schwester Anna sitzt am
+Tisch und schreibt eine Nachricht an ihre Freundin. Sie möchte heute mit ihren Freunden in den
+Park gehen.
 
+Nach dem Frühstück zieht Jonas seine Jacke an. Er nimmt seinen Rucksack und geht aus dem Haus.
+Auf der Straße sieht er seinen Freund Michael. Michael spielt gern Fußball und fährt oft mit dem
+Fahrrad zur Schule. Heute möchte er aber mit Jonas zusammen in die Stadt fahren.
 
+Zuerst gehen sie durch einen kleinen Park. Dort sehen sie viele Kinder. Einige Kinder spielen
+Fußball, andere spielen mit einem Ball. Ein Mädchen sitzt auf einer Bank und liest ein Buch. Zwei
+Jungen schwimmen im kleinen Schwimmbad. Ein anderer Junge fotografiert die schönen Blumen
+und Bäume.
 
+Danach besuchen Jonas und Michael eine große Bibliothek. Dort gibt es viele Bücher über
+Geschichte, Physik, Philosophie und verschiedene Sprachen. Jonas möchte Deutsch lernen und
+besser sprechen. Er liest eine interessante Geschichte und schreibt einige neue Wörter in sein Heft.
 
+Plötzlich hört er eine Stimme: „Hallo Jonas! Wie geht es dir?“ Es ist seine Freundin Sophie. Sie trägt
+eine schöne Tasche und kauft gerade ein Geschenk für ihre Schwester. Jonas freut sich sehr und
+sagt: „Guten Tag, Sophie! Möchtest du mit uns spazieren gehen?“
 
+Sophie sagt: „Ja, sehr gern! Aber zuerst möchte ich in die Bäckerei gehen. Ich brauche frisches Brot
+und einen Kuchen.“
 
+Sie gehen zusammen zur Bäckerei. Dort kauft Sophie ein Stück Kuchen, zwei Brötchen und eine
+Flasche Wasser. Der Verkäufer ist sehr freundlich. Er sagt: „Bitte schön! Vielen Dank und einen
+schönen Tag!“
 
+Am Nachmittag fahren die drei Freunde mit dem Bus nach Hause. Jonas ist ein bisschen müde, aber
+er ist glücklich. Zu Hause hilft er seiner Mutter in der Küche. Danach macht er seine Hausaufgaben,
+lernt neue Wörter und hört deutsche Musik.
 
-
-
-
-
-
-
-
+Am Abend sitzt die ganze Familie zusammen. Sie essen gemeinsam, sprechen über den Tag und
+lachen viel. Jonas sagt: „Heute war ein wirklich schöner Tag. Ich möchte jeden Tag Deutsch lernen,
+neue Menschen kennenlernen und meine Zukunft verbessern.“
 
 
 
