@@ -1302,8 +1302,52 @@ learn more vocabulary with die ,das, dei
 
 
 
+Vowel AEIOU 
+Long A - Name
+Short A - Mann
+Long - E - Leben
+Short -E- bett
+Long -I- kino
+Short -I- kind
+Long - O- ofen
+Short -O -sonne
+Long - U-schule
+Short -U-Mutter
 
 
+Vowel er pore ekti banjhonborno thakle onek khetre vowel lomba hoi. 
+
+01. AU - banglai au er uccharon, - Haus, Auto, Auge, Kaufen
+02. EI - banglai ai er uccharon hobe, - Ei, mein, klein, schreiben, zeit
+03. IE - banglai lomba e, - Liebe, sieben, spielen, vier, Brief, 
+04. EU - banglai oi , - Euro, heute, neu, Freund
+05. AU - ai , - Häuser, Bäume, Verkäufer
+06. SCH - banglai talebossa er moto ucharron hobe, schule, schön, schreiben, Tisch
+07. CH = banglai kho er uccharon, - Bach, Machen, Nacht, lachen
+08. ST = stadt, straße, stehen, student
+09. PH = F er uchharon hobe, - Foto, Philosophie, Physik, Alphabet
+10. TZ = katze, sitzen, jetzt,platz
+11. TS/Z = Zeit, Zehn, Zimmer, Zug, Zeigen
+12. NG = banglai ungo er uccharon, = singen, lange, bringen, Finger, Anfang,  
+13. NK = bangla ungoko = danke, denken, trinken, Bank, Krak
+14. SCHT/SCHP = bangla tale bossa = deutsch, schlecht, wunsch
+15. S sobder surute hole + vowel = banglai borgirjo er uccharon hobe, = Sonne, Lesen
+16. S sobdher ses e hole= banglai donter sho er moto hobe= Haus, Wasser, Straẞe,
+17. R golar piche hole,  =.Rot, Reise, reden, Bruder, Frau, Richtig. 
+18. er durbol ah er moto uccharon hobe = Lehrer, Mutter, Vater, Kinder, Bruder
+19. G er uccharon, = gut, gehen, garten, geben, geld, graẞ, fragen. 
+20. G jodi ses e thake tahole K er uccharon hobe , = Tag, Weg, Zug
+21. D = sobder ses e D onek somoy T er moto sonai, =  Hund, Kind, Land, Bild
+22. B = Sobder ses e B onek somoy P er moto sonai, = ab, Dieb, Lieb, 
+23. LL = banglai only lo er moto single lo er uccharon hobe, =alle, schnell
+24. MM = banglai single mo er moto hobe, Kammen, 
+25. NN = banglai single dontenno er moto hobe, Nennen, 
+26. TT = banglai single t er uccharon hobe = bitte, 
+27. pp - banglai single po er uccharon hobe, puppe, 
+28. ss = banglai single donterso er moto hobe, klasse, 
+29. gg = banglai single go er moto uccaron hobe = Bagger, 
+30. RR = banglai single r er uccharon hoeb = Herr, 
+31. -TION = banglai cion er moto uccaron hobe = information, situation, Nation, Organisation, Produktion. 
 
 
 
