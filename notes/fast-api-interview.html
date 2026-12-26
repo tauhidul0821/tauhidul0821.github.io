@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>FastAPI Interview Notebook - Tauhidul Islam</title>
+    <meta name="description" content="FastAPI interview notebook: request flow, status codes, JWT, databases, SQL practice, scheduled jobs, Python exercises, Angular revision and mock interview questions with answers." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/portfolio.css" />
+  </head>
+  <body>
+    <button id="backToTop" class="back-to-top" aria-label="Scroll to top" title="Back to top">&uarr;</button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="../index.html#home" class="logo">Tauhidul Islam</a>
+        <ul class="nav-menu">
+          <li><a href="../index.html#home">Home</a></li>
+          <li><a href="../notes/index.html" class="active">Notes</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <section id="article" style="padding-top: 140px;">
+      <div class="container article-container">
+        <a href="index.html" class="back-link">&larr; Back to Notes</a>
+
+        <div class="article-header">
+          <div class="article-icon">🎯</div>
+          <h1>FastAPI Interview Notebook</h1>
+          <span class="blog-date">Started December 27, 2026 &middot; updated as I practise</span>
+        </div>
+
+        <div class="article-toc">
+          <h4>On this page</h4>
+          <ul>
+            <li><a href="#how-to-use">How I Use This Page</a></li>
+            <li><a href="#node-to-python">1. Node &amp; Angular Words in Python</a></li>
+            <li><a href="#basics">2. FastAPI Basics</a></li>
+            <li><a href="#request-flow">3. One Request, Step by Step</a></li>
+            <li><a href="#status-codes">4. Status Codes</a></li>
+            <li><a href="#build">5. Build One API</a></li>
+            <li><a href="#auth">6. Login, JWT &amp; Permissions</a></li>
+            <li><a href="#database">7. Database Ideas</a></li>
+            <li><a href="#sql">8. SQL Practice</a></li>
+            <li><a href="#jobs">9. Background &amp; Scheduled Jobs</a></li>
+            <li><a href="#python">10. Python Practice: Fix the Broken Script</a></li>
+            <li><a href="#angular">11. Angular Quick Revision</a></li>
+            <li><a href="#questions">12. Mock Interview</a></li>
+            <li><a href="#cheat-sheet">13. Last-Minute Cheat Sheet</a></li>
+          </ul>
+        </div>
+
+        <div class="article-body">
+          <p>
+            My revision notebook for FastAPI and backend interviews, written from the view of a frontend developer
+            who also needs to read, debug and safely change backend code. Short answers, small examples, and
+            exercises with hidden answers, so I can practise from my phone or laptop.
+          </p>
+          <p>Course notes are on a separate page: <a href="fast-api.html"><strong>&rarr; Python &amp; FastAPI course notes</strong></a></p>
+
+          <h2 id="how-to-use">How I Use This Page</h2>
+          <ol>
+            <li>Read one section.</li>
+            <li>Close it and explain it <strong>out loud in English</strong>, as if to an interviewer.</li>
+            <li>Do the exercise before opening the answer.</li>
+            <li>Write down what I could not explain, and start with it tomorrow.</li>
+          </ol>
+
+          <h2 id="node-to-python">1. Node &amp; Angular Words in Python</h2>
+          <table>
+            <thead><tr><th>I already know</th><th>In the FastAPI world</th></tr></thead>
+            <tbody>
+              <tr><td>Express router</td><td><code>APIRouter</code></td></tr>
+              <tr><td>Joi, Zod</td><td>Pydantic</td></tr>
+              <tr><td>Sequelize, Prisma</td><td>SQLAlchemy, SQLModel</td></tr>
+              <tr><td>Prisma migrate</td><td>Alembic</td></tr>
+              <tr><td>Bull, node-cron</td><td>Celery worker, Celery beat</td></tr>
+              <tr><td>Angular dependency injection</td><td><code>Depends</code></td></tr>
+              <tr><td>Jest</td><td>pytest</td></tr>
+              <tr><td><code>package.json</code></td><td><code>pyproject.toml</code> or <code>requirements.txt</code></td></tr>
+              <tr><td><code>node_modules</code></td><td>A virtual environment (<code>.venv</code>)</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="basics">2. FastAPI Basics</h2>
+          <p><strong>Say this:</strong> "FastAPI is a Python web framework for APIs. It uses type hints to check the input, convert it, and create the OpenAPI docs automatically."</p>
+          <table>
+            <thead><tr><th>Part</th><th>Job</th></tr></thead>
+            <tbody>
+              <tr><td>Starlette</td><td>The web part: routing, requests, responses, middleware</td></tr>
+              <tr><td>Pydantic</td><td>The data part: validation and JSON conversion</td></tr>
+              <tr><td>Uvicorn</td><td>The ASGI server that runs the app</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Where does each value come from?</h3>
+          <table>
+            <thead><tr><th>Type</th><th>Example</th><th>Use it for</th></tr></thead>
+            <tbody>
+              <tr><td>Path</td><td><code>/hotels/5</code></td><td>Which item</td></tr>
+              <tr><td>Query</td><td><code>/hotels?limit=20</code></td><td>Filter, sort, paging</td></tr>
+              <tr><td>Body</td><td><code>{"name": "Sea View"}</code></td><td>Data to create or change</td></tr>
+              <tr><td>Header</td><td><code>Authorization: Bearer ...</code></td><td>Token and other request information</td></tr>
+            </tbody>
+          </table>
+
+          <h3><code>async def</code> or <code>def</code>?</h3>
+          <ul>
+            <li>Use <code>async def</code> when the libraries inside support <code>await</code>.</li>
+            <li>Use normal <code>def</code> for blocking libraries. FastAPI runs that route in a thread pool.</li>
+            <li><strong>Common mistake:</strong> a blocking call such as <code>time.sleep()</code> or <code>requests.get()</code> inside <code>async def</code>. It stops the event loop, so other requests on that worker must wait.</li>
+          </ul>
+
+          <h3><code>Depends</code></h3>
+          <p>
+            A dependency is a function that FastAPI runs before the route. I use it for the database session, the current
+            user and permission checks. It avoids repeated code, and a test can replace it with a fake one.
+          </p>
+
+          <h2 id="request-flow">3. One Request, Step by Step</h2>
+<pre><code>Browser
+  → Route         URL match, Pydantic checks the input
+  → Dependencies  open DB session, find the user, check permission
+  → Service       business rules: is this name already used?
+  → Repository    SQL only
+  → PostgreSQL
+  ← Response      COMMIT on success, ROLLBACK on error</code></pre>
+          <table>
+            <thead><tr><th>Layer</th><th>It should</th><th>It should not</th></tr></thead>
+            <tbody>
+              <tr><td>Route</td><td>Read input, return the status code</td><td>Contain SQL or business rules</td></tr>
+              <tr><td>Service</td><td>Hold the business rules</td><td>Know about HTTP details</td></tr>
+              <tr><td>Repository</td><td>Read and write data</td><td>Decide business rules</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Tradeoff to say:</strong> "Layers make each part easier to test and change. The cost is more files for a small feature."</p>
+
+          <h2 id="status-codes">4. Status Codes</h2>
+          <table>
+            <thead><tr><th>Code</th><th>Meaning</th><th>What the frontend does</th></tr></thead>
+            <tbody>
+              <tr><td>200 / 201 / 204</td><td>OK / created / OK with no body</td><td>Update the screen</td></tr>
+              <tr><td>400</td><td>Bad request</td><td>Show the message</td></tr>
+              <tr><td>401</td><td>We do not know who you are</td><td>Refresh the token, or go to login</td></tr>
+              <tr><td>403</td><td>We know you, but you are not allowed</td><td>Show "no access", do not log out</td></tr>
+              <tr><td>404</td><td>Not found, or hidden from you</td><td>Show "not found"</td></tr>
+              <tr><td>409</td><td>Conflict, for example a duplicate</td><td>Show "already used"</td></tr>
+              <tr><td>422</td><td>Validation failed (FastAPI default)</td><td>Show errors next to the fields</td></tr>
+              <tr><td>500</td><td>Server bug</td><td>Show a general error, check the logs</td></tr>
+              <tr><td>504</td><td>The server took too long</td><td>Move the work to a background job</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="build">5. Build One API</h2>
+          <p>Install with <code>pip install "fastapi[standard]"</code>, save as <code>main.py</code>, run <code>fastapi dev main.py</code>, then open <code>http://127.0.0.1:8000/docs</code>.</p>
+<pre><code>from typing import Annotated
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+hotels: dict[int, dict] = {}
+
+
+class HotelCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=255)
+    code: str = Field(min_length=2, max_length=10)
+
+
+class Hotel(HotelCreate):
+    id: int
+
+
+def current_user(authorization: Annotated[str | None, Header()] = None) -&gt; str:
+    if authorization != "Bearer practice-token":  # practice only: a real app verifies a JWT
+        raise HTTPException(status_code=401, detail="Please log in.")
+    return "demo user"
+
+
+User = Annotated[str, Depends(current_user)]
+
+
+@app.post("/hotels", status_code=201)
+async def create_hotel(data: HotelCreate, user: User) -&gt; Hotel:
+    if any(h["code"].lower() == data.code.lower() for h in hotels.values()):
+        raise HTTPException(status_code=409, detail="This code is already used.")
+    hotel_id = len(hotels) + 1
+    hotels[hotel_id] = {"id": hotel_id, **data.model_dump()}
+    return Hotel(**hotels[hotel_id])
+
+
+@app.get("/hotels")
+async def list_hotels(
+    user: User,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -&gt; list[Hotel]:
+    return [Hotel(**h) for h in list(hotels.values())[offset : offset + limit]]</code></pre>
+          <p><strong>Exercise 1.</strong> Add <code>GET /hotels/{hotel_id}</code> that returns 404 when the hotel is missing.</p>
+          <details><summary>Answer</summary>
+<pre><code>@app.get("/hotels/{hotel_id}")
+async def get_hotel(hotel_id: int, user: User) -&gt; Hotel:
+    if hotel_id not in hotels:
+        raise HTTPException(status_code=404, detail="Hotel not found.")
+    return Hotel(**hotels[hotel_id])</code></pre>
+          </details>
+          <p><strong>Exercise 2.</strong> Add <code>PATCH /hotels/{hotel_id}</code> that changes only the name, and only when it is sent.</p>
+          <details><summary>Answer</summary>
+<pre><code>class HotelUpdate(BaseModel):
+    name: str = Field(default="", min_length=1, max_length=255)
+
+
+@app.patch("/hotels/{hotel_id}")
+async def update_hotel(hotel_id: int, data: HotelUpdate, user: User) -&gt; Hotel:
+    if hotel_id not in hotels:
+        raise HTTPException(status_code=404, detail="Hotel not found.")
+    hotels[hotel_id].update(data.model_dump(exclude_unset=True))
+    return Hotel(**hotels[hotel_id])</code></pre>
+            <p><code>exclude_unset=True</code> keeps only the fields the client really sent. That is the main idea of PATCH. The empty default is never saved, because it was not sent.</p>
+          </details>
+
+          <h3>Test it</h3>
+          <p>Install with <code>pip install pytest httpx2</code>, then run <code>pytest</code>.</p>
+<pre><code>import pytest
+from fastapi.testclient import TestClient
+
+from main import app, hotels
+
+client = TestClient(app)
+AUTH = {"Authorization": "Bearer practice-token"}
+
+
+@pytest.fixture(autouse=True)
+def empty_data():
+    hotels.clear()
+
+
+def test_create_hotel():
+    response = client.post("/hotels", json={"name": "Sea View", "code": "SEA"}, headers=AUTH)
+    assert response.status_code == 201
+    assert response.json() == {"id": 1, "name": "Sea View", "code": "SEA"}
+
+
+def test_duplicate_code_is_rejected():
+    client.post("/hotels", json={"name": "Sea View", "code": "SEA"}, headers=AUTH)
+    response = client.post("/hotels", json={"name": "Other", "code": "sea"}, headers=AUTH)
+    assert response.status_code == 409
+
+
+def test_empty_name_is_rejected():
+    response = client.post("/hotels", json={"name": "", "code": "SEA"}, headers=AUTH)
+    assert response.status_code == 422
+
+
+def test_login_is_required():
+    assert client.get("/hotels").status_code == 401</code></pre>
+
+          <h2 id="auth">6. Login, JWT &amp; Permissions</h2>
+          <ol>
+            <li>The user logs in. The API returns a short <strong>access token</strong> and a longer <strong>refresh token</strong>.</li>
+            <li>Angular sends <code>Authorization: Bearer &lt;access token&gt;</code> with an interceptor.</li>
+            <li>When the access token expires, the API answers 401. The frontend asks for a new token and tries the request again.</li>
+          </ol>
+<pre><code>from datetime import datetime, timedelta, timezone
+
+import jwt  # pip install pyjwt
+
+SECRET = "read-this-from-the-environment-not-from-code"
+
+
+def create_token(user_id: int) -&gt; str:
+    expires = datetime.now(timezone.utc) + timedelta(minutes=15)
+    return jwt.encode({"sub": str(user_id), "exp": expires}, SECRET, algorithm="HS256")
+
+
+def read_token(token: str) -&gt; int | None:
+    try:
+        payload = jwt.decode(token, SECRET, algorithms=["HS256"])
+    except jwt.InvalidTokenError:  # wrong signature, expired, or broken
+        return None
+    return int(payload["sub"])</code></pre>
+          <ul>
+            <li>A JWT is <strong>signed, not encrypted</strong>. Anyone can read it, so never put a password inside.</li>
+            <li>Authentication is "who are you?". Authorization is "what are you allowed to do?".</li>
+            <li>Passwords are stored as a slow hash (Argon2 or bcrypt), never as plain text.</li>
+            <li>CORS is a browser rule. It does not protect the API from other clients.</li>
+            <li><strong>Token storage:</strong> <code>localStorage</code> is simple, but an XSS attack can read it. JavaScript cannot read an <code>HttpOnly</code> cookie, but then CSRF protection is needed.</li>
+          </ul>
+          <p><strong>Say this:</strong> "Hiding a button in Angular is user experience, not security. The API must check permission too."</p>
+
+          <h2 id="database">7. Database Ideas</h2>
+          <table>
+            <thead><tr><th>Idea</th><th>Short answer</th></tr></thead>
+            <tbody>
+              <tr><td><code>flush</code> vs <code>commit</code></td><td><code>flush</code> sends the SQL but it can still be undone. <code>commit</code> makes it permanent.</td></tr>
+              <tr><td>Transaction</td><td>Everything is saved, or nothing is saved.</td></tr>
+              <tr><td>Unique index</td><td>Two requests can both pass a check in the code. Only the database can stop the second one.</td></tr>
+              <tr><td>Soft delete</td><td>Set <code>deleted_at</code> and keep the row. Every read must filter <code>deleted_at IS NULL</code>.</td></tr>
+              <tr><td>N+1 problem</td><td>One query for the list, then one more for each row. Fix it with a join or eager loading (<code>selectinload</code>).</td></tr>
+              <tr><td>Index</td><td>Makes reads faster and writes a little slower.</td></tr>
+              <tr><td>SQL injection</td><td>Never build SQL by joining strings with user input. Use parameters or the ORM.</td></tr>
+              <tr><td>Migration (Alembic)</td><td>A versioned change to the tables. Read the auto-generated file before running it.</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="sql">8. SQL Practice</h2>
+          <p>Use an online PostgreSQL playground or a local test database. <strong>Never practise on a real database.</strong> Do the exercises in order, because exercise 3 changes the data.</p>
+<pre><code>CREATE TEMP TABLE hotels (id int PRIMARY KEY, name text);
+CREATE TEMP TABLE hotel_groups (hotel_id int, group_id int);
+CREATE TEMP TABLE monthly_revenue (
+    id int PRIMARY KEY, hotel_id int, month date, visits int, bookings int, revenue numeric
+);
+
+INSERT INTO hotels VALUES (1, 'Sea View'), (2, 'City Inn'), (3, 'Airport Lodge');
+INSERT INTO hotel_groups VALUES (1, 10), (1, 20), (2, 10);
+INSERT INTO monthly_revenue VALUES
+    (1, 1, '2026-10-01', 1000, 20, 4000),
+    (2, 1, '2026-11-01', 1200, 30, 6000),
+    (3, 1, '2026-11-01', 1200, 30, 6000),
+    (4, 2, '2026-10-01', 500, 5, 900),
+    (5, 2, '2026-11-01', 400, 4, 700);</code></pre>
+          <p><strong>Exercise 1.</strong> Total revenue for every hotel. Hotels with no data must show 0.</p>
+          <details><summary>Answer</summary>
+<pre><code>SELECT h.name, COALESCE(SUM(r.revenue), 0) AS revenue
+FROM hotels h
+LEFT JOIN monthly_revenue r ON r.hotel_id = h.id
+GROUP BY h.id, h.name
+ORDER BY revenue DESC;</code></pre>
+            <p>Sea View 16000, City Inn 1600, Airport Lodge 0. An <code>INNER JOIN</code> would hide Airport Lodge. Sea View is too high because of a duplicate row.</p>
+          </details>
+          <p><strong>Exercise 2.</strong> Find hotels with more than one row for the same month.</p>
+          <details><summary>Answer</summary>
+<pre><code>SELECT hotel_id, month, COUNT(*) AS copies
+FROM monthly_revenue
+GROUP BY hotel_id, month
+HAVING COUNT(*) &gt; 1;</code></pre>
+            <p>Hotel 1, 2026-11-01, 2 copies. <code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups after it.</p>
+          </details>
+          <p><strong>Exercise 3.</strong> Delete the duplicate safely and keep the lowest <code>id</code>.</p>
+          <details><summary>Answer</summary>
+<pre><code>BEGIN;
+
+-- First run the inner SELECT alone and look at the rows
+DELETE FROM monthly_revenue
+WHERE id IN (
+    SELECT id FROM (
+        SELECT id, ROW_NUMBER() OVER (PARTITION BY hotel_id, month ORDER BY id) AS rn
+        FROM monthly_revenue
+    ) ranked
+    WHERE rn &gt; 1
+);
+
+-- It must say DELETE 1. If not, run ROLLBACK instead of COMMIT
+COMMIT;</code></pre>
+          </details>
+          <p><strong>Exercise 4.</strong> Stop duplicates forever, then insert or update one row (upsert).</p>
+          <details><summary>Answer</summary>
+<pre><code>CREATE UNIQUE INDEX uq_revenue_hotel_month ON monthly_revenue (hotel_id, month);
+
+INSERT INTO monthly_revenue (id, hotel_id, month, visits, bookings, revenue)
+VALUES (6, 2, '2026-11-01', 450, 6, 1100)
+ON CONFLICT (hotel_id, month) DO UPDATE
+SET visits = EXCLUDED.visits, bookings = EXCLUDED.bookings, revenue = EXCLUDED.revenue;</code></pre>
+            <p><code>EXCLUDED</code> is the new row I tried to insert.</p>
+          </details>
+          <p><strong>Exercise 5.</strong> Show each month's revenue and the change from the month before.</p>
+          <details><summary>Answer</summary>
+<pre><code>SELECT hotel_id, month, revenue,
+       revenue - LAG(revenue) OVER (PARTITION BY hotel_id ORDER BY month) AS change
+FROM monthly_revenue
+ORDER BY hotel_id, month;</code></pre>
+            <p>Hotel 1 is +2000. Hotel 2 is +200. The first month is <code>NULL</code> because nothing comes before it.</p>
+          </details>
+          <p><strong>Exercise 6.</strong> There are no duplicate rows now, but Sea View's revenue is doubled. Why?</p>
+<pre><code>SELECT h.name, SUM(r.revenue) AS revenue
+FROM hotels h
+JOIN monthly_revenue r ON r.hotel_id = h.id
+JOIN hotel_groups g ON g.hotel_id = h.id
+GROUP BY h.name;</code></pre>
+          <details><summary>Answer</summary>
+            <p>Sea View is in <strong>two</strong> groups, so the join repeats each of its rows. It shows 20000, not 10000. This is called join fan-out. To only check that a link exists, use <code>EXISTS</code>:</p>
+<pre><code>SELECT h.name, SUM(r.revenue) AS revenue
+FROM hotels h
+JOIN monthly_revenue r ON r.hotel_id = h.id
+WHERE EXISTS (SELECT 1 FROM hotel_groups g WHERE g.hotel_id = h.id)
+GROUP BY h.name;</code></pre>
+            <p><code>SUM(DISTINCT revenue)</code> is a wrong fix. It removes real months that have the same value.</p>
+          </details>
+          <p><strong>Slow query?</strong> Run <code>EXPLAIN ANALYZE</code>. On a big table, look for a <code>Seq Scan</code> that reads many rows to return few. An index on the filter or join columns may help.</p>
+
+          <h2 id="jobs">9. Background &amp; Scheduled Jobs</h2>
+<pre><code>Beat (the clock) → Queue (Redis or RabbitMQ) → Worker (runs the function) → DB</code></pre>
+          <table>
+            <thead><tr><th>Tool</th><th>Use it when</th></tr></thead>
+            <tbody>
+              <tr><td>FastAPI <code>BackgroundTasks</code></td><td>Small work after the response. It is lost if the server stops.</td></tr>
+              <tr><td>Celery + queue</td><td>Long or important work that needs retries, or must run on another server.</td></tr>
+              <tr><td>Celery beat / cron</td><td>Work that starts at a fixed time.</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead><tr><th>Celery <code>crontab(...)</code></th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>minute=0, hour=2</code></td><td>Every day at 02:00</td></tr>
+              <tr><td><code>minute=0, hour=3, day_of_week=0</code></td><td>Every Sunday at 03:00</td></tr>
+              <tr><td><code>minute="*/15"</code></td><td>Every 15 minutes</td></tr>
+            </tbody>
+          </table>
+          <p>Always ask <strong>which timezone</strong>. Midnight in Dhaka is 18:00 UTC on the day before.</p>
+          <p><strong>Idempotency:</strong> running a job twice gives the same result as running it once. Example: a monthly job inserts only the rows that are still missing, so a second run makes no duplicates. A queue can deliver the same job twice, so never assume it runs exactly once.</p>
+          <p><strong>Replacing old data:</strong> fetch the new data first. Then delete and insert in <strong>one transaction</strong>, so a failed insert does not leave an empty table.</p>
+
+          <h3>When a job fails: 7 steps</h3>
+          <ol>
+            <li><strong>Impact:</strong> which clients, which dates, which data?</li>
+            <li><strong>Did it run?</strong> Check the task history and the logs.</li>
+            <li><strong>Read the traceback from the bottom.</strong> The last line is the error. Go up to the first line that is our code.</li>
+            <li><strong>Look at the input.</strong> Did a column, a date format or a token change?</li>
+            <li><strong>Fix it and add a test</strong> with the bad input.</li>
+            <li><strong>Run it again</strong> for the missed dates only. First check that a second run is safe.</li>
+            <li><strong>Check the numbers, tell people, and add an alert.</strong></li>
+          </ol>
+
+          <h2 id="python">10. Python Practice: Fix the Broken Script</h2>
+          <p>A client changed their file and the job failed. The new file has a renamed column, two date formats, an empty revenue, a missing code and a repeated row.</p>
+<pre><code>import csv
+import io
+
+FILE = """Hotel Code,Date,Total Revenue
+SEA,2026-11-01,"1,200.50"
+SEA,02/11/2026,900
+SEA,02/11/2026,900
+CITY,2026-11-01,
+,2026-11-01,300
+"""
+
+rows = []
+for row in csv.DictReader(io.StringIO(FILE)):
+    rows.append({"code": row["Hotel Code"], "date": row["Date"], "revenue": float(row["Revenue"])})
+print(rows)</code></pre>
+          <p>It fails with <code>KeyError: 'Revenue'</code>. Decide before fixing:</p>
+          <ul>
+            <li>Is empty revenue <code>0</code> or unknown?</li>
+            <li>Is <code>02/11/2026</code> 2 November or 11 February?</li>
+            <li>What happens to a row with no hotel code?</li>
+          </ul>
+          <details><summary>Answer</summary>
+<pre><code>import csv
+import io
+import logging
+from datetime import date, datetime
+from decimal import Decimal
+
+logger = logging.getLogger(__name__)
+
+FILE = """Hotel Code,Date,Total Revenue
+SEA,2026-11-01,"1,200.50"
+SEA,02/11/2026,900
+SEA,02/11/2026,900
+CITY,2026-11-01,
+,2026-11-01,300
+"""
+
+REVENUE_COLUMNS = ("Revenue", "Total Revenue")
+DATE_FORMATS = ("%Y-%m-%d", "%d/%m/%Y")  # ask the client: is the day first?
+
+
+def find_column(columns: list[str], names: tuple[str, ...]) -&gt; str:
+    for name in names:
+        if name in columns:
+            return name
+    raise ValueError(f"None of {names} found. The file has {columns}")
+
+
+def parse_date(value: str) -&gt; date:
+    for date_format in DATE_FORMATS:
+        try:
+            return datetime.strptime(value.strip(), date_format).date()
+        except ValueError:
+            continue
+    raise ValueError(f"Unknown date: {value!r}")
+
+
+def parse_revenue(value: str) -&gt; Decimal | None:
+    value = value.replace(",", "").strip()
+    return Decimal(value) if value else None  # empty means unknown, not 0
+
+
+def clean(text: str) -&gt; list[dict]:
+    reader = csv.DictReader(io.StringIO(text))
+    revenue_column = find_column(list(reader.fieldnames or []), REVENUE_COLUMNS)
+    result = {}
+    for line, row in enumerate(reader, start=2):
+        code = row["Hotel Code"].strip()
+        if not code:
+            logger.warning("Line %s skipped: no hotel code", line)
+            continue
+        day = parse_date(row["Date"])
+        # Same hotel and date: the last row wins, so there are no duplicates
+        result[(code, day)] = {"code": code, "date": day, "revenue": parse_revenue(row[revenue_column])}
+    return list(result.values())
+
+
+for item in clean(FILE):
+    print(item)</code></pre>
+            <ul>
+              <li>The result is 3 rows: two for SEA and one for CITY with <code>None</code>.</li>
+              <li>An unknown column <strong>stops</strong> the job with a clear message. Wrong numbers are worse than a failed job.</li>
+              <li>A skipped row is <strong>logged</strong>, never hidden.</li>
+              <li>Money uses <code>Decimal</code>, not <code>float</code>.</li>
+            </ul>
+          </details>
+
+          <h2 id="angular">11. Angular Quick Revision</h2>
+          <table>
+            <thead><tr><th>Question</th><th>Main points</th></tr></thead>
+            <tbody>
+              <tr><td>Signals or RxJS?</td><td>Signals for state on the screen. RxJS for events over time: HTTP, search, cancel, retry.</td></tr>
+              <tr><td><code>switchMap</code></td><td>Latest only. It cancels the one before. Good for search.</td></tr>
+              <tr><td><code>concatMap</code></td><td>One by one, in order. Good for saves that must all happen.</td></tr>
+              <tr><td><code>mergeMap</code></td><td>All together. Order is not guaranteed.</td></tr>
+              <tr><td><code>exhaustMap</code></td><td>Ignores new ones while busy. Good for a save button.</td></tr>
+              <tr><td>How does <code>OnPush</code> help?</td><td>Angular skips the component unless an input changes, an event fires, or a signal or <code>async</code> pipe updates.</td></tr>
+              <tr><td>How to prevent memory leaks?</td><td><code>takeUntilDestroyed</code>, <code>async</code> pipe, clean up charts and listeners.</td></tr>
+              <tr><td>50,000 rows are slow</td><td>Measure first. Page and filter on the server, then virtual scroll, <code>track</code> and <code>OnPush</code>.</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="questions">12. Mock Interview</h2>
+          <p>Answer out loud, 2 minutes each, before opening the answer.</p>
+          <details><summary>1. Why choose FastAPI?</summary>
+            <p>Type hints give validation, editor help and automatic API docs. It supports async, and <code>Depends</code> keeps shared code clean. The tradeoff: it has less built in than Django, so the team must choose its own ORM, admin and structure.</p>
+          </details>
+          <details><summary>2. What does Pydantic do?</summary>
+            <p>It checks and converts input data using type hints, and controls what goes out. If the input is wrong, FastAPI returns 422 with the field and the reason.</p>
+          </details>
+          <details><summary>3. Why use separate models for input and output?</summary>
+            <p>So the client cannot set fields such as <code>id</code>, and the API never returns private fields such as a password hash.</p>
+          </details>
+          <details><summary>4. When is <code>async def</code> a bad choice?</summary>
+            <p>When the code inside is blocking. It stops the event loop. Use normal <code>def</code>, or an async library. Heavy CPU work belongs in a separate worker.</p>
+          </details>
+          <details><summary>5. What happens from a button click in Angular until the data is saved?</summary>
+            <p>The component calls a service, and the interceptor adds the token. The route validates the body, dependencies check the user and permission, the service checks the rules, the repository sends SQL, and the transaction commits. The response returns and Angular updates the state.</p>
+          </details>
+          <details><summary>6. What is the difference between 401 and 403?</summary>
+            <p>401: we do not know who you are, so log in or refresh. 403: we know you, but you are not allowed.</p>
+          </details>
+          <details><summary>7. PUT or PATCH?</summary>
+            <p>PUT replaces the whole item. PATCH changes only the fields that were sent.</p>
+          </details>
+          <details><summary>8. What is idempotency?</summary>
+            <p>Doing it twice gives the same result as doing it once. Example: an upsert with a unique key.</p>
+          </details>
+          <details><summary>9. A client says revenue is doubled. What do you do?</summary>
+            <p>Choose one hotel and one date. Compare the screen, the API and the database. If the API is wrong, look for duplicate rows, a join fan-out, or a file loaded twice. Fix the cause first, then clean the data.</p>
+          </details>
+          <details><summary>10. How do you safely change 200 rows in production?</summary>
+            <p>Get approval and back up those rows. Test on staging. Then <code>BEGIN</code>, <code>SELECT</code> with the same <code>WHERE</code>, <code>UPDATE</code>, check that it says 200, and <code>COMMIT</code> or <code>ROLLBACK</code>.</p>
+          </details>
+          <details><summary>11. An endpoint is slow. Where do you start?</summary>
+            <p>Measure: is it the network, the query or the Python code? Check for N+1 queries, a missing index and too much data. Then fix the biggest one and measure again.</p>
+          </details>
+          <details><summary>12. An export gives a 504. How do you fix it?</summary>
+            <p>Start a background job and return 202 with a job id. The frontend shows progress and asks for the status. When the file is ready, the user gets a download link.</p>
+          </details>
+          <details><summary>13. How do you test a FastAPI app?</summary>
+            <p>Unit tests for business rules, and API tests with <code>TestClient</code>. Replace the database or the user with <code>app.dependency_overrides</code>. Test errors too: 401, 403, 404 and 422.</p>
+          </details>
+          <details><summary>14. The backend is not ready and the deadline is close. What do you do?</summary>
+            <p>Agree on the contract: URL, fields, types, null values and errors. Build with mock data and raise the risk early.</p>
+          </details>
+          <details><summary>15. You get a question you cannot answer. What do you say?</summary>
+            <p>"I have not done that yet. This is how I would find out." Then explain the first steps.</p>
+          </details>
+
+          <h2 id="cheat-sheet">13. Last-Minute Cheat Sheet</h2>
+          <ul>
+            <li><strong>Route</strong> = HTTP, <strong>service</strong> = rules, <strong>repository</strong> = SQL.</li>
+            <li><strong>401</strong> = who are you? <strong>403</strong> = not allowed.</li>
+            <li><strong>flush</strong> can be undone, <strong>commit</strong> is permanent.</li>
+            <li>A JWT is <strong>signed</strong>, not encrypted.</li>
+            <li>Blocking code goes in <code>def</code>, not in <code>async def</code>.</li>
+            <li>Doubled numbers = duplicate rows or <strong>join fan-out</strong>.</li>
+            <li>Every job must be safe to run <strong>twice</strong>.</li>
+            <li>Before <code>UPDATE</code> or <code>DELETE</code>: <code>SELECT</code> with the same <code>WHERE</code>.</li>
+            <li>Measure first, then optimise.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Tauhidul Islam. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const hamburger = document.querySelector('.hamburger');
+      const navMenu = document.querySelector('.nav-menu');
+
+      hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+
+      document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+        });
+      });
+
+      // Back to top button
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      });
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+  </body>
+</html>
